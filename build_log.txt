@@ -1,0 +1,6 @@
+FAILED tests/test_calculator.py::test_add
+
+Expected: 5
+Received: -1
+
+Bug found in calculator.py
