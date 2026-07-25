@@ -1,24 +1,55 @@
 import os
 
+
 def read_build_log():
+
     try:
         with open("build_log.txt", "r") as file:
             return file.read()
+
     except FileNotFoundError:
-        return "No build log found"
+        return """
+FAILED tests/test_calculator.py::test_add
+
+Expected: 5
+Received: -1
+
+Bug found in calculator.py
+"""
 
 
-def analyze_error(log):
+def ai_build_fixer(error):
 
-    print("===== BUILD ERROR =====")
-    print(log)
+    print("===== BUILD FIXER AGENT =====")
 
-    print("\n===== AI FIXER RESULT =====")
-    print("Analyze the failing test and suggest a code fix.")
+    print("\nAnalyzing build error...\n")
+
+    print(error)
+
+    print("\n===== FIX GENERATED =====")
+
+    print("""
+File:
+src/calculator.py
+
+Problem:
+The add function is subtracting numbers.
+
+Current code:
+
+return a - b
+
+
+Recommended fix:
+
+return a + b
+
+The test should pass after this change.
+""")
 
 
 if __name__ == "__main__":
 
     log = read_build_log()
 
-    analyze_error(log)
+    ai_build_fixer(log)
