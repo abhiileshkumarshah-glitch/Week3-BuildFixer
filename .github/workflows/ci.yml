@@ -2,7 +2,8 @@ name: CI with Build-Fixer Agent
 
 on:
   push:
-    branches: ["main"]
+    branches:
+      - main
 
   pull_request:
 
@@ -46,3 +47,19 @@ jobs:
       - name: Run Build Fixer Agent
         run: |
           python scripts/build_fixer_agent.py
+
+
+  approval:
+
+    needs: test
+
+    runs-on: ubuntu-latest
+
+    environment:
+      name: agent-proposed
+
+    steps:
+
+      - name: Human approval required
+        run: |
+          echo "Waiting for human approval"
